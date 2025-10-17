@@ -1,6 +1,6 @@
 package org.example.s2proyecto.models
 
-class Persona(
+open class Persona(
     var rut: String,
     var nombre: String,
     var apellidoP: String,

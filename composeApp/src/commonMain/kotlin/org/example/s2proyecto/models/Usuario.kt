@@ -1,0 +1,27 @@
+package org.example.s2proyecto.models
+
+class Usuario (
+    rut: String,
+    nombre: String,
+    apellidoP: String,
+    apellidoM: String,
+    correo: String,
+    telefono: String,
+    ciudad: String,
+    var fechaNacimiento: String,
+    var password: String,
+    var nombreUsuario: String
+
+) :  Persona (
+    rut = rut,
+    nombre = nombre,
+    apellidoP = apellidoP,
+    apellidoM = apellidoM,
+    correo = correo,
+    telefono = telefono,
+    ciudad = ciudad
+){
+
+    override
+    fun toString(): String = "$rut - $nombre $apellidoP $correo $telefono $ciudad"
+}
