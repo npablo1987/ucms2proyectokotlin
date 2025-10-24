@@ -11,8 +11,8 @@ object UsuarioRepository {
         if(existsNombreUsuario(usuario.nombreUsuario)) return false
         usuarios.add(usuario)
         return true
-
     }
+
 
     fun existsNombreUsuario(nombreUsuario: String): Boolean =
         usuarios.any { it.nombreUsuario.equals(nombreUsuario, ignoreCase = true)}
