@@ -36,34 +36,43 @@ import org.jetbrains.skia.Surface
 import s2proyecto.composeapp.generated.resources.Res
 import s2proyecto.composeapp.generated.resources.compose_multiplatform
 
-private enum class Pantalla { FORMULARIO, TABLA}
+private enum class Pantalla { LOGIN, REGISTRO, FORMULARIO, TABLA}
 
 @Composable
 @Preview
 fun App() {
-        var pantalla by remember { mutableStateOf(Pantalla.FORMULARIO) }
+        var pantalla by remember { mutableStateOf(Pantalla.LOGIN) }
 
         val personas: SnapshotStateList<Persona> = remember {
             mutableStateListOf<Persona>()
         }
 
     Surface(modifier = Modifier.fillMaxSize()) {
-        Box(modifier = Modifier.fillMaxSize()
-            .padding(16.dp)) {
+        Box(modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp))
+
+        {
                 when (pantalla) {
+                    Pantalla.LOGIN -> LoginScreen(
+                    onLoginok = { pantalla = Pantalla.FORMULARIO },
+                    onIrARegistrar = { pantalla = Pantalla.REGISTRO },
+                    )
+                    Pantalla.REGISTRO -> RegistroUsuario(
+                        onRegistradook = { pantalla = Pantalla.LOGIN },
+
+                        onCancelar = { pantalla = Pantalla.LOGIN },
+
+
+                    )
                     Pantalla.FORMULARIO -> FormScreen(
-                        onGuardar = { nueva ->
-                            personas.add(nueva)
-                        },
-                        onVerTabla = {
-                            pantalla = Pantalla.TABLA
-                        }
+                        onGuardar = { nueva -> personas.add(nueva) },
+                        onVerTabla = { pantalla = Pantalla.TABLA },
                     )
                     Pantalla.TABLA -> ScreemTable(
                         personas = personas,
-                        onVolver = {
-                            pantalla = Pantalla.FORMULARIO
-                        }
+                        onVolver = {pantalla = Pantalla.FORMULARIO}
+
                     )
 
                 }

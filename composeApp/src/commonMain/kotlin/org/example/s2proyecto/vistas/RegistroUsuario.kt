@@ -80,7 +80,7 @@ public fun RegistroUsuario(
         {
             Button(onClick = {
 
-                if(nombreUsuario.isNotEmpty() && apellidoP.isNotEmpty() && correo.isNotEmpty() && telefono.isNotEmpty()) {
+                if(nombreUsuario.isBlank() || password.isBlank() || nombreUsuario.isBlank()) {
 
                     error = "Todos los Campos Son Obligatorios!!"
                     ok = null

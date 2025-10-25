@@ -17,5 +17,8 @@ object UsuarioRepository {
     fun existsNombreUsuario(nombreUsuario: String): Boolean =
         usuarios.any { it.nombreUsuario.equals(nombreUsuario, ignoreCase = true)}
 
+    fun login(nombreUsuario: String, password: String): Usuario? =
+        usuarios.firstOrNull { it.nombreUsuario.equals(nombreUsuario, ignoreCase = true) && it.password == password }
+
 
 }
