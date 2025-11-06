@@ -32,6 +32,7 @@ kotlin {
             implementation(compose.components.uiToolingPreview)
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.androidx.lifecycle.runtimeCompose)
+            implementation("io.github.alexzhirkevich:compottie:2.0.2")
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
